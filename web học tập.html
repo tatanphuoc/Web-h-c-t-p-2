@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Góc học tập của Trần Cát Tường</title>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg-pink: #ffc7db; /* nền hồng nhẹ */
+    --card-bg: rgba(0,0,0,0.12);
+    --white: #ffffff;
+    --blue: #0077cc;
+    --dark: #0b0b0b;
+    --accent: #ff9f43; /* cam */
+    --highlight: #00b4d8; /* xanh nhấn */
+    --glass: rgba(255,255,255,0.06);
+    --glass-2: rgba(255,255,255,0.10);
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background: linear-gradient(180deg,var(--bg-pink) 0%, #ffd6e8 100%);
+    color:var(--white);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Container */
+  .wrap{
+    max-width:1100px;
+    margin:24px auto;
+    padding:20px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .profile{
+    display:flex;
+    gap:14px;
+    align-items:center;
+  }
+  .avatar{
+    width:78px;
+    height:78px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    background:linear-gradient(135deg,var(--highlight),var(--blue));
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+  }
+  .profile .info h1{
+    margin:0;
+    font-size:20px;
+    font-weight:700;
+    color:var(--dark);
+  }
+  .profile .info p{ margin:2px 0; font-size:13px; color:rgba(0,0,0,0.7);}
+
+  .slogan{
+    text-align:right;
+    font-size:14px;
+    color:var(--dark);
+  }
+
+  /* Grid of cards */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+  }
+
+  .card{
+    background:var(--card-bg);
+    border-radius:20px;
+    padding:18px;
+    min-height:120px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    cursor:pointer;
+    transition:transform .22s ease, box-shadow .22s ease;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    opacity:1;
+  }
+  .card:hover{ transform:translateY(-8px); box-shadow:0 14px 32px rgba(0,0,0,0.18); }
+
+  .card h3{ margin:0; font-size:18px; color:var(--dark); }
+  .card p{ margin:0; font-size:13px; color:rgba(0,0,0,0.6); }
+
+  .big-choices{
+    display:flex;
+    gap:12px;
+    margin-top:12px;
+  }
+  .big{
+    flex:1;
+    border-radius:16px;
+    padding:18px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.08));
+    color:var(--dark);
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-weight:600;
+    font-size:16px;
+  }
+  .big .emoji{ font-size:28px; }
+
+  /* Main content areas (hidden by default) */
+  .panel{
+    margin-top:18px;
+    display:none;
+    animation:fadeInUp .36s ease both;
+  }
+  .panel.active{ display:block; }
+
+  @keyframes fadeInUp {
+    from { opacity:0; transform: translateY(8px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Subject list inside study corner */
+  .subjects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;
+  }
+  .sub-card{
+    background:var(--glass);
+    padding:14px;
+    border-radius:16px;
+    cursor:pointer;
+    transition:transform .18s ease;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .sub-card:hover{ transform:translateY(-6px); box-shadow:0 10px 20px rgba(0,0,0,0.12); }
+  .sub-card .emoji{ font-size:20px; }
+
+  /* Subject page */
+  .subject-page{
+    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    padding:14px;
+    border-radius:14px;
+  }
+  .chapter-list{ display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+  .chapter{
+    background:var(--glass-2);
+    padding:10px;
+    border-radius:10px;
+  }
+
+  /* Quiz styles */
+  .quiz{
+    margin-top:10px;
+    display:grid;
+    gap:8px;
+  }
+  .option{
+    padding:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.06);
+    cursor:pointer;
+    transition:transform .12s ease;
+  }
+  .option:hover{ transform:translateY(-4px); }
+  .correct{ border:2px solid #00c851; background:rgba(0,200,81,0.08); }
+  .wrong{ border:2px solid #ff4444; background:rgba(255,68,68,0.06); }
+  .msg{ margin-top:8px; font-weight:600; }
+
+  /* Timetable */
+  .timetable{ overflow:auto; background:var(--glass); padding:12px; border-radius:12px; }
+  table{ border-collapse:collapse; width:100%; min-width:720px; }
+  th,td{ border:1px solid rgba(0,0,0,0.06); padding:8px; text-align:center; color:var(--dark); background:rgba(255,255,255,0.85); }
+  th{ position:sticky; top:0; background:linear-gradient(90deg,var(--highlight),var(--blue)); color:white; font-weight:700; }
+  td[contenteditable]{ min-width:120px; }
+  .tt-controls { display:flex; gap:8px; margin-top:10px; }
+
+  /* Reminders */
+  .rem-list{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .rem-item{ background:var(--glass-2); padding:10px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+  .btn{ padding:8px 12px; border-radius:10px; border:0; cursor:pointer; font-weight:600; }
+  .btn-accent{ background:var(--accent); color:var(--dark); }
+  .btn-blue{ background:var(--highlight); color:white; }
+  .btn-danger{ background:#ff6b6b; color:white; }
+
+  /* Links corner */
+  .links{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-top:10px; }
+  .link-card{ background:var(--glass); padding:12px; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--dark); }
+
+  /* Footer small */
+  footer{ margin-top:18px; text-align:center; color:rgba(0,0,0,0.6); font-size:13px; }
+
+  /* Back button */
+  .back{
+    margin-top:12px;
+    display:inline-flex;
+    gap:8px;
+    align-items:center;
+    cursor:pointer;
+  }
+
+  /* Toast */
+  .toast{
+    position:fixed;
+    right:18px;
+    bottom:18px;
+    background:linear-gradient(90deg,var(--accent),#ffb86b);
+    padding:12px 16px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    color:var(--dark);
+    display:none;
+    z-index:9999;
+  }
+  .toast.show{ display:block; animation:toastIn .4s ease; }
+  @keyframes toastIn { from { transform:translateY(8px); opacity:0 } to { transform:translateY(0); opacity:1 } }
+
+  /* Small screens tweaks */
+  @media (max-width:640px){
+    header { flex-direction:column; align-items:flex-start; gap:8px; }
+    .avatar{ width:64px; height:64px; font-size:24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER: thông tin học sinh -->
+  <header>
+    <div class="profile">
+      <div class="avatar">🎓</div>
+      <div class="info">
+        <h1>Trần Cát Tường <span style="font-weight:400;font-size:12px;color:rgba(0,0,0,0.55)">• Lớp 11A7</span></h1>
+        <p>THPT Nguyễn Việt Hồng — Cần Thơ</p>
+        <p style="margin-top:6px;font-style:italic;color:rgba(0,0,0,0.5)">"Học hôm nay – Vững bước ngày mai."</p>
+      </div>
+    </div>
+    <div class="slogan">
+      <div style="font-weight:700;color:var(--dark)">Góc học tập cá nhân</div>
+      <div style="font-size:13px;color:rgba(0,0,0,0.55)">Thiết kế: học sinh & ChatGPT</div>
+    </div>
+  </header>
+
+  <!-- GRID: các phần chính -->
+  <div id="homePanel" class="panel active">
+    <div class="card">
+      <h3 style="color:var(--dark)">Góc học tập của tôi</h3>
+      <p style="color:rgba(0,0,0,0.6)">Học tập hiệu quả – Thư giãn hợp lý – Cân bằng mỗi ngày.</p>
+
+      <div class="big-choices">
+        <div class="big" data-open="study">
+          <span class="emoji">📘</span>
+          <div>
+            <div style="font-size:14px">Góc học tập</div>
+            <div style="font-size:12px;color:rgba(0,0,0,0.55)">Tài liệu, ôn tập, các môn</div>
+          </div>
+        </div>
+
+        <div class="big" data-open="relax">
+          <span class="emoji">🎧</span>
+          <div>
+            <div style="font-size:14px">Góc thư giãn</div>
+            <div style="font-size:12px;color:rgba(0,0,0,0.55)">Nhạc & trò chơi học tập</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="grid" style="margin-top:12px;">
+      <div class="card" data-open="study">
+        <h3>📚 Góc học tập</h3>
+        <p>Học các môn chính: Toán, Ngữ văn, Ngoại ngữ, Hóa, Vật lí</p>
+      </div>
+
+      <div class="card" data-open="timetable">
+        <h3>🗓 Góc thời khóa biểu</h3>
+        <p>Nhập trực tiếp, lưu tự động, xuất/nhập JSON</p>
+      </div>
+
+      <div class="card" data-open="reminders">
+        <h3>⏰ Góc nhắc nhở</h3>
+        <p>Thêm, xóa, thông báo khi đến ngày</p>
+      </div>
+
+      <div class="card" data-open="links">
+        <h3>🔗 Góc liên kết học tập</h3>
+        <p>HOCMAI, Azota, VietJack, Quizizz, Google Classroom...</p>
+      </div>
+
+      <div class="card" data-open="about">
+        <h3>ℹ️ Về trang</h3>
+        <p>Trang mẫu cho học sinh THPT — dễ mở rộng.</p>
+      </div>
+
+    </div>
+
+    <footer>© Năm 20… – Thiết kế bởi học sinh và ChatGPT.</footer>
+  </div>
+
+  <!-- STUDY PANEL -->
+  <div id="study" class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h2 style="color:var(--dark)">📘 Góc học tập</h2>
+      <div style="font-size:13px;color:rgba(0,0,0,0.6)">Chọn môn để xem chi tiết</div>
+    </div>
+
+    <div class="subjects" id="subjectList">
+      <div class="sub-card" data-sub="toan"><div class="emoji">📚</div><div>Toán</div></div>
+      <div class="sub-card" data-sub="van"><div class="emoji">📘</div><div>Ngữ Văn</div></div>
+      <div class="sub-card" data-sub="anh"><div class="emoji">🌍</div><div>Ngoại Ngữ (Tiếng Anh)</div></div>
+      <div class="sub-card" data-sub="hoa"><div class="emoji">⚗️</div><div>Hóa Học</div></div>
+      <div class="sub-card" data-sub="ly"><div class="emoji">⚡</div><div>Vật Lí</div></div>
+    </div>
+
+    <!-- Subject dynamic area -->
+    <div id="subjectPageArea" style="margin-top:12px;"></div>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+  <!-- RELAX PANEL -->
+  <div id="relax" class="panel">
+    <h2 style="color:var(--dark)">🎧 Góc thư giãn</h2>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+      <div class="card" style="flex:1;min-width:260px;" id="gameCard">
+        <h3>🎮 Trò chơi học tập</h3>
+        <p>Quiz nhanh: trả lời để tăng điểm.</p>
+        <div style="margin-top:8px;">
+          <button class="btn btn-blue" id="startQuizBtn">Bắt đầu Quiz</button>
+        </div>
+        <div id="quizArea" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card" style="flex:1;min-width:260px;">
+        <h3>🎵 Trình phát nhạc</h3>
+        <p>Tải file MP3 thư giãn từ máy tính để phát.</p>
+        <input type="file" id="audioFile" accept="audio/*" style="margin-top:8px" />
+        <div style="margin-top:8px;">
+          <audio id="player" controls style="width:100%">
+            Your browser does not support the audio element.
+          </audio>
+        </div>
+        <small style="display:block;margin-top:6px;color:rgba(0,0,0,0.6)">Gợi ý: tải bản nhạc nhẹ, nhạc không lời.</small>
+      </div>
+    </div>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+  <!-- TIMETABLE PANEL -->
+  <div id="timetable" class="panel">
+    <h2 style="color:var(--dark)">🗓 Góc thời khóa biểu</h2>
+    <div class="timetable">
+      <div style="margin-bottom:10px;color:rgba(0,0,0,0.6)">Nhập trực tiếp vào ô (click vào ô để chỉnh). Lưu tự động vào trình duyệt.</div>
+      <div style="overflow:auto">
+        <table id="ttTable" aria-label="Thời khóa biểu">
+          <thead>
+            <tr id="ttHead"></tr>
+          </thead>
+          <tbody id="ttBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tt-controls" style="margin-top:10px">
+        <button class="btn btn-danger" id="clearTT">🗑️ Xóa toàn bộ</button>
+        <button class="btn btn-blue" id="exportTT">💾 Xuất (JSON)</button>
+        <label class="btn" style="background:rgba(0,0,0,0.08); color:var(--dark); border-radius:10px; padding:8px 12px; cursor:pointer;">
+          📂 Nhập (JSON)
+          <input type="file" id="importTT" accept="application/json" style="display:none;">
+        </label>
+      </div>
+    </div>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+  <!-- REMINDERS PANEL -->
+  <div id="reminders" class="panel">
+    <h2 style="color:var(--dark)">⏰ Góc nhắc nhở</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px;">
+        <div style="background:var(--glass);padding:12px;border-radius:12px;">
+          <h4 style="margin:0 0 8px 0;color:var(--dark)">Thêm nhắc mới</h4>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <input id="remDate" type="date" />
+            <input id="remSubject" placeholder="Môn (ví dụ: Toán)" />
+            <input id="remNote" placeholder="Ghi chú (ví dụ: Ôn chương 3)" />
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-accent" id="addRem">➕ Thêm nhắc</button>
+              <button class="btn btn-danger" id="clearAllRem">🧹 Xóa tất cả</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="flex:2;min-width:320px;">
+        <div class="rem-list" id="remListArea"></div>
+      </div>
+    </div>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+  <!-- LINKS PANEL -->
+  <div id="links" class="panel">
+    <h2 style="color:var(--dark)">🔗 Góc liên kết học tập</h2>
+    <div class="links">
+      <div class="link-card">
+        <div>HOCMAI</div>
+        <a href="https://hocmai.vn" target="_blank" rel="noopener" style="text-decoration:none">Mở →</a>
+      </div>
+      <div class="link-card">
+        <div>Azota</div>
+        <a href="https://azota.vn" target="_blank" rel="noopener" style="text-decoration:none">Mở →</a>
+      </div>
+      <div class="link-card">
+        <div>VietJack</div>
+        <a href="https://vietjack.com" target="_blank" rel="noopener" style="text-decoration:none">Mở →</a>
+      </div>
+      <div class="link-card">
+        <div>Quizizz</div>
+        <a href="https://quizizz.com" target="_blank" rel="noopener" style="text-decoration:none">Mở →</a>
+      </div>
+      <div class="link-card">
+        <div>Google Classroom</div>
+        <a href="https://classroom.google.com" target="_blank" rel="noopener" style="text-decoration:none">Mở →</a>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <button class="btn btn-blue" data-open="study">Quay lại Góc học tập</button>
+    </div>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="panel">
+    <h2 style="color:var(--dark)">ℹ️ Về trang</h2>
+    <p style="color:rgba(0,0,0,0.6)">Trang này là mẫu đơn giản, thiết kế để học sinh THPT cá nhân hoá góc học tập: tài liệu, thời khóa biểu, nhắc nhở, trò chơi và nhạc. Mã được viết bằng HTML/CSS/JS thuần, dễ mở rộng.</p>
+
+    <div class="back" data-back="home">← Quay lại trang trước</div>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script>
+/* ---------------------------
+  DOM helpers & basic navigation
+----------------------------*/
+const panels = document.querySelectorAll('.panel');
+const openers = document.querySelectorAll('[data-open]');
+const backButtons = document.querySelectorAll('[data-back]');
+
+function showPanel(id){
+  panels.forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+openers.forEach(el=>{
+  el.addEventListener('click', ()=> {
+    const target = el.dataset.open;
+    if(target) showPanel(target);
+  });
+});
+
+backButtons.forEach(b=>{
+  b.addEventListener('click', ()=> {
+    const target = b.dataset.back || 'homePanel';
+    if(target === 'home') showPanel('homePanel');
+    else showPanel(target);
+  });
+});
+
+/* ---------------------------
+  SUBJECTS & SUBJECT PAGES
+----------------------------*/
+const subjectData = {
+  toan: {
+    title: 'Toán',
+    emoji: '📚',
+    chapters: [
+      {title:'Chương 1: Hàm số', topic:'Đại số'},
+      {title:'Chương 2: Hình học', topic:'Hình học'}
+    ],
+    quiz: {
+      q: 'Tích phân của f(x)=2x là?',
+      options: ['x^2 + C','2x + C','x + C','x^2/2 + C'],
+      answer: 0
+    }
+  },
+  van: {
+    title: 'Ngữ Văn',
+    emoji: '📘',
+    chapters: [
+      {title:'Chủ đề: Phân tích tác phẩm', topic:'Văn học Việt Nam'},
+      {title:'Luyện viết nghị luận', topic:'Kỹ năng'}
+    ],
+    quiz: {
+      q: 'Thể loại của truyện ngắn là?',
+      options: ['Thơ','Văn xuôi','Kịch','Kịch bản'],
+      answer: 1
+    }
+  },
+  anh: {
+    title: 'Tiếng Anh',
+    emoji: '🌍',
+    chapters: [
+      {title:'Ngữ pháp: Thì hiện tại đơn', topic:'Grammar'},
+      {title:'Từ vựng: Chủ đề trường học', topic:'Vocabulary'}
+    ],
+    quiz: {
+      q: 'Chọn câu đúng (I ___ to school every day).',
+      options: ['go','goes','went','gone'],
+      answer: 0
+    }
+  },
+  hoa: {
+    title: 'Hóa Học',
+    emoji: '⚗️',
+    chapters: [
+      {title:'Nguyên tử và phân tử', topic:'Hóa vô cơ'},
+      {title:'Phản ứng hóa học', topic:'Cân bằng'}
+    ],
+    quiz: {
+      q: 'Công thức hóa học của nước là?',
+      options: ['CO2','H2O','O2','NaCl'],
+      answer: 1
+    }
+  },
+  ly: {
+    title: 'Vật Lí',
+    emoji: '⚡',
+    chapters: [
+      {title:'Cơ học: Chuyển động thẳng', topic:'Động lực học'},
+      {title:'Điện học: Dòng điện', topic:'Điện'}
+    ],
+    quiz: {
+      q: 'Đơn vị của lực là?',
+      options: ['Watt','Newton','Joule','Pascal'],
+      answer: 1
+    }
+  }
+};
+
+const subjectList = document.getElementById('subjectList');
+const subjectPageArea = document.getElementById('subjectPageArea');
+
+subjectList.addEventListener('click', (e)=>{
+  const card = e.target.closest('.sub-card');
+  if(!card) return;
+  const id = card.dataset.sub;
+  openSubject(id);
+});
+
+function openSubject(id){
+  const s = subjectData[id];
+  if(!s) return;
+  // render subject page
+  subjectPageArea.innerHTML = `
+    <div class="subject-page">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;gap:12px;align-items:center;">
+          <div style="font-size:28px">${s.emoji}</div>
+          <div>
+            <h3 style="margin:0;color:var(--dark)">${s.title}</h3>
+            <div style="font-size:13px;color:rgba(0,0,0,0.6)">Các chương & bài</div>
+          </div>
+        </div>
+        <div>
+          <button class="btn" id="openSubPageBack">Quay lại Góc học tập</button>
+        </div>
+      </div>
+
+      <div class="chapter-list">
+        ${s.chapters.map(ch=>`<div class="chapter"><strong>${ch.title}</strong><div style="font-size:13px;color:rgba(0,0,0,0.6)">${ch.topic}</div></div>`).join('')}
+      </div>
+
+      <div style="margin-top:12px;">
+        <h4 style="margin:0 0 8px 0;color:var(--dark)">Ôn tập: câu hỏi trắc nghiệm</h4>
+        <
